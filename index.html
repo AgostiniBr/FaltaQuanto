@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaltaQuanto | Divida e feche a conta</title>
+    <link rel="stylesheet" href="Css/style.css">
+    <script src="Script/script.js" defer></script>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Falta Quanto?</h1>
+            <p>A conta chegou. Vamos fechar juntos!</p>
+        </header>
+
+        <section class="painel">
+            <h2>Valor da conta</h2>
+
+            <label for="valorConta">Total original (R$)</label>
+            <input id="valorConta" type="text"
+                   inputmode="decimal" placeholder="639,60">
+
+            <!-- Taxa de servico opcional -->
+			<div class="adicional">
+				<label class="opcao-adicional">
+					<input type="checkbox" id="usarTaxa">
+					Incluir taxa de serviço
+				</label>
+
+				<div id="campoTaxa" hidden>
+					<label for="taxa">Taxa de serviço (%)</label>
+					<input id="taxa" type="text"
+						   inputmode="decimal"
+						   placeholder="Ex.: 10">
+				</div>
+			</div>
+
+			<!-- Gorjeta extra opcional -->
+			<div class="adicional">
+				<label class="opcao-adicional">
+					<input type="checkbox" id="usarGorjeta">
+					Incluir gorjeta extra
+				</label>
+
+				<div id="campoGorjeta" hidden>
+					<label for="gorjeta">Gorjeta extra (R$)</label>
+					<input id="gorjeta" type="text"
+						   inputmode="decimal"
+						   placeholder="Ex.: 20,00">
+				</div>
+			</div>
+
+            <label for="pessoas">Número de pessoas</label>
+            <input id="pessoas" type="number"
+                   min="1" max="100" value="4">
+
+            <label class="opcao">
+                <input type="checkbox" id="divisaoIgual" checked>
+                Mostrar divisão igualitária
+            </label>
+        </section>
+
+        <section class="painel">
+            <h2>Resumo da conta</h2>
+
+            <div class="linha">
+                <span>Conta original</span>
+                <strong id="resumoConta">R$ 0,00</strong>
+            </div>
+
+            <div class="linha">
+                <span>Taxa de serviço</span>
+                <strong id="resumoTaxa">R$ 0,00</strong>
+            </div>
+
+            <div class="linha">
+                <span>Gorjeta extra</span>
+                <strong id="resumoGorjeta">R$ 0,00</strong>
+            </div>
+
+            <div class="linha destaque">
+                <span>Total a pagar</span>
+                <strong id="totalGeral">R$ 0,00</strong>
+            </div>
+
+            <div id="areaDivisao">
+                <h3>Divisão igualitária</h3>
+                <p id="valorPorPessoa">Informe o valor da conta.</p>
+            </div>
+        </section>
+
+        <section class="painel">
+            <h2>Quem já pagou?</h2>
+            <p>Registre os pagamentos de cada participante.</p>
+
+            <div id="listaPagamentos"></div>
+
+            <button type="button" id="adicionarPagamento">
+                + Adicionar pagamento
+            </button>
+        </section>
+
+        <!-- Resumo dinamico dos pagamentos -->
+		<section class="painel saldo" id="painelSaldo" aria-live="polite">
+
+			<span>Total recebido</span>
+			<strong id="totalPago">R$ 0,00</strong>
+
+			<span id="labelFalta">Ainda falta pagar</span>
+			<strong id="valorFalta">R$ 0,00</strong>
+
+			<p id="mensagemSaldo" class="mensagem-saldo"></p>
+
+			<div class="resumo-participantes">
+				<h3>Quem contribuiu</h3>
+				<ul id="resumoParticipantes"></ul>
+			</div>
+
+		</section>
+
+        <button type="button" id="limparTudo" class="limpar">
+            Nova conta
+        </button>
+    </main>
+</body>
+</html>
