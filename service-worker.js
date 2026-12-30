@@ -1,7 +1,7 @@
 "use strict";
 
 // FaltaQuanto - Cache e atualizações do PWA
-const CACHE_NAME = "faltaquanto-v4";
+const CACHE_NAME = "faltaquanto-v5";
 
 const ARQUIVOS = [
     "./",

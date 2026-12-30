@@ -1,7 +1,7 @@
 "use strict";
 
 // ========================================
-// Referencias da interface
+// 1. Referências da interface
 // ========================================
 
 const valorConta = document.getElementById("valorConta");
@@ -22,7 +22,7 @@ const formatarMoeda = (centavos) =>
     });
 
 // ========================================
-// Validacao dos valores monetarios
+// 2. Validação dos valores monetários
 // ========================================
 
 function limparDecimal(valor) {
@@ -55,7 +55,7 @@ function percentual(texto) {
 }
 
 // ========================================
-// Pagamentos individuais
+// 3. Pagamentos individuais
 // ========================================
 
 let proximoId = 1;
@@ -106,7 +106,7 @@ function adicionarPagamento(nome = "", valor = "") {
 }
 
 // ========================================
-// Calculo principal
+// 4. Cálculo principal
 // ========================================
 
 function calcular() {
@@ -256,7 +256,7 @@ function calcular() {
 }
 
 // ========================================
-// Controles opcionais
+// 5. Controles opcionais
 // ========================================
 
 	function atualizarAdicionais() {
@@ -271,7 +271,7 @@ function calcular() {
 
 
 // ========================================
-// Eventos
+// 6. Eventos da calculadora
 // ========================================
 
 [valorConta, taxa, gorjeta].forEach((campo) => {
@@ -297,6 +297,7 @@ document.getElementById("limparTudo")
         valorConta.value = "";
         taxa.value = "";
         gorjeta.value = "";
+        limparDadosCompartilhamento();
         usarTaxa.checked = false;
         usarGorjeta.checked = false;
         campoTaxa.hidden = true;
@@ -318,7 +319,7 @@ atualizarAdicionais();
 
 
 // ========================================
-// Registro e atualização do PWA
+// 7. Registro e atualização do PWA
 // ========================================
 
 if ("serviceWorker" in navigator) {
@@ -396,7 +397,7 @@ if ("serviceWorker" in navigator) {
 }
 
 // ========================================
-// Compartilhamento do aplicativo
+// 8. Compartilhamento do aplicativo
 // ========================================
 
 const compartilharApp = document.getElementById("compartilharApp");
@@ -431,7 +432,7 @@ compartilharApp.addEventListener("click", async () => {
 });
 
 // ========================================
-// Instalacao do PWA - Android e iOS
+// 9. Instalação do PWA - Android e iOS
 // ========================================
 
 const instalarApp = document.getElementById("instalarApp");
@@ -493,4 +494,179 @@ instalarApp.addEventListener("click", async () => {
 window.addEventListener("appinstalled", () => {
     eventoInstalacao = null;
     areaInstalacao.hidden = true;
+});
+
+// ========================================
+// 10. Compartilhamento do resumo da conta
+//     Pix e localização são opcionais; nada é salvo.
+// ========================================
+const whatsDestino = document.getElementById("whatsDestino");
+const incluirPix = document.getElementById("incluirPix");
+const campoPix = document.getElementById("campoPix");
+const chavePix = document.getElementById("chavePix");
+const incluirLocalizacao = document.getElementById("incluirLocalizacao");
+const obterLocalizacao = document.getElementById("obterLocalizacao");
+const statusLocalizacao = document.getElementById("statusLocalizacao");
+const statusEnvio = document.getElementById("statusEnvio");
+const enviarResumo = document.getElementById("enviarResumo");
+
+let localizacaoObtida = null;
+let pedidoLocalizacao = 0;
+
+// O WhatsApp aceita números em formato internacional, sem pontuação.
+whatsDestino.addEventListener("input", () => {
+    whatsDestino.value = whatsDestino.value.replace(/\D/g, "").slice(0, 13);
+});
+
+incluirPix.addEventListener("change", () => {
+    campoPix.hidden = !incluirPix.checked;
+    statusEnvio.textContent = "";
+});
+
+incluirLocalizacao.addEventListener("change", () => {
+    pedidoLocalizacao++;
+    localizacaoObtida = null;
+    statusLocalizacao.textContent = "";
+    obterLocalizacao.hidden = !incluirLocalizacao.checked;
+    obterLocalizacao.disabled = false;
+});
+
+// Só solicita GPS após clique explícito; uma recusa não impede o envio.
+obterLocalizacao.addEventListener("click", () => {
+    if (!navigator.geolocation) {
+        statusLocalizacao.textContent = "Localização indisponível neste dispositivo.";
+        return;
+    }
+
+    const pedidoAtual = ++pedidoLocalizacao;
+    localizacaoObtida = null;
+    obterLocalizacao.disabled = true;
+    statusLocalizacao.textContent = "Obtendo localização...";
+
+    navigator.geolocation.getCurrentPosition(
+        (posicao) => {
+            if (pedidoAtual !== pedidoLocalizacao || !incluirLocalizacao.checked) return;
+            localizacaoObtida = {
+                latitude: posicao.coords.latitude.toFixed(6),
+                longitude: posicao.coords.longitude.toFixed(6)
+            };
+            statusLocalizacao.textContent = "Localização obtida. Confira antes de enviar.";
+            obterLocalizacao.disabled = false;
+        },
+        () => {
+            if (pedidoAtual !== pedidoLocalizacao) return;
+            localizacaoObtida = null;
+            statusLocalizacao.textContent = "Não foi possível obter a localização. Você pode enviar sem ela.";
+            obterLocalizacao.disabled = false;
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    );
+});
+
+// Reseta os dados opcionais ao iniciar uma nova conta.
+function limparDadosCompartilhamento() {
+    pedidoLocalizacao++;
+    localizacaoObtida = null;
+    whatsDestino.value = "";
+    chavePix.value = "";
+    incluirPix.checked = false;
+    campoPix.hidden = true;
+    incluirLocalizacao.checked = false;
+    obterLocalizacao.hidden = true;
+    obterLocalizacao.disabled = false;
+    statusLocalizacao.textContent = "";
+    statusEnvio.textContent = "";
+}
+
+// Prepara o texto com os valores atuais, sem alterar os cálculos da tela.
+function montarResumoWhatsApp() {
+    const conta = paraCentavos(valorConta.value);
+    const taxaPercentual = usarTaxa.checked ? Math.min(100, percentual(taxa.value)) : 0;
+    const taxaCentavos = Math.round(conta * taxaPercentual / 100);
+    const gorjetaExtra = usarGorjeta.checked ? paraCentavos(gorjeta.value) : 0;
+    const total = conta + taxaCentavos + gorjetaExtra;
+
+    const linhasPagamentos = Array.from(listaPagamentos.querySelectorAll(".pagamento"));
+    let recebido = 0;
+    const pagamentos = [];
+
+    linhasPagamentos.forEach((linha, indice) => {
+        const nome = linha.querySelector(".nome-participante").value.trim() ||
+            `Participante ${indice + 1}`;
+        const valor = paraCentavos(linha.querySelector(".valor-pago").value);
+        if (valor > 0) {
+            recebido += valor;
+            pagamentos.push(`${nome}: ${formatarMoeda(valor)}`);
+        }
+    });
+
+    const agora = new Date();
+    const data = agora.toLocaleDateString("pt-BR");
+    const hora = agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    const restante = total - recebido;
+
+    const linhas = [
+        "*FaltaQuanto | Resumo da conta*",
+        `Data e hora: ${data} ${hora}`,
+        "",
+        `Conta original: ${formatarMoeda(conta)}`,
+        `Taxa de serviço: ${formatarMoeda(taxaCentavos)}`,
+        `Gorjeta extra: ${formatarMoeda(gorjetaExtra)}`,
+        `*Total geral: ${formatarMoeda(total)}*`,
+        "",
+        "*Pagamentos*",
+        ...(pagamentos.length ? pagamentos : ["Nenhum pagamento registrado"]),
+        "",
+        `Total recebido: ${formatarMoeda(recebido)}`,
+        restante > 0 ? `*Falta pagar: ${formatarMoeda(restante)}*` :
+        restante === 0 ? "*Conta fechada!*" :
+        `*Pago a mais: ${formatarMoeda(-restante)}*`
+    ];
+
+    if (incluirPix.checked && chavePix.value.trim()) {
+        linhas.push("", "*Chave Pix para acerto*", chavePix.value.trim());
+    }
+
+    if (incluirLocalizacao.checked && localizacaoObtida) {
+        const { latitude, longitude } = localizacaoObtida;
+        const mapa = "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(`${latitude},${longitude}`);
+        linhas.push("", "*Localização informada*", `Latitude: ${latitude}`,
+            `Longitude: ${longitude}`, mapa);
+    }
+
+    return linhas.join("\n");
+}
+
+// Abre a conversa com a mensagem preenchida; o usuário confirma o envio.
+enviarResumo.addEventListener("click", () => {
+    const conta = paraCentavos(valorConta.value);
+    if (conta <= 0) {
+        statusEnvio.textContent = "Informe primeiro um valor de conta maior que zero.";
+        valorConta.focus();
+        return;
+    }
+
+    let numero = whatsDestino.value.replace(/\D/g, "");
+    if (numero.length === 10 || numero.length === 11) numero = "55" + numero;
+    if (!/^55\d{10,11}$/.test(numero)) {
+        statusEnvio.textContent = "Informe um número brasileiro com DDD (10 ou 11 dígitos).";
+        whatsDestino.focus();
+        return;
+    }
+
+    if (incluirPix.checked && !chavePix.value.trim()) {
+        statusEnvio.textContent = "Informe a chave Pix ou desmarque essa opção.";
+        chavePix.focus();
+        return;
+    }
+
+    if (incluirLocalizacao.checked && !localizacaoObtida) {
+        statusEnvio.textContent = "Obtenha a localização ou desmarque a opção para enviar sem ela.";
+        return;
+    }
+
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(montarResumoWhatsApp())}`;
+    statusEnvio.textContent = "O WhatsApp será aberto para confirmar o envio.";
+    window.open(url, "_blank", "noopener,noreferrer");
 });

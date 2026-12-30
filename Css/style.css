@@ -414,3 +414,33 @@ button:active { transform: translateY(0); }
     font-size: 13px;
     line-height: 1.5;
 }
+
+/* ============================================================
+   11. Compartilhamento do resumo: WhatsApp, Pix e localização
+   ============================================================ */
+.envio-resumo { margin-top: 18px; }
+.envio-resumo > p { margin: 0 0 16px; }
+.envio-resumo small {
+    display: block;
+    margin-top: 9px;
+    color: var(--secundario);
+    font-size: 12px;
+    line-height: 1.5;
+}
+.opcao-envio {
+    margin: 18px 0 10px;
+    padding: 10px 0;
+    font-size: 14px;
+}
+#campoPix { padding: 12px; background: #fff5dd; border-radius: 12px; }
+#campoPix[hidden], #obterLocalizacao[hidden] { display: none; }
+#chavePix { text-align: left; }
+.botao-secundario {
+    width: 100%;
+    background: #77351b;
+    color: white;
+}
+.botao-secundario:hover { background: #572612; }
+.botao-secundario:disabled { opacity: 0.6; cursor: wait; }
+.botao-envio { width: 100%; margin-top: 18px; }
+#statusLocalizacao, #statusEnvio { min-height: 0; }

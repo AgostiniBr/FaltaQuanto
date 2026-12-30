@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FaltaQuanto | Divida e feche a conta</title>
-	<!-- Configuracoes do PWA -->
+	<!-- 1. Configurações do PWA -->
 	<link rel="manifest" href="manifest.json">
 	<meta name="theme-color" content="#e85b16">
 
@@ -28,7 +28,7 @@
             <input id="valorConta" type="text"
                    inputmode="decimal" placeholder="639,60">
 
-            <!-- Taxa de servico opcional -->
+            <!-- 2. Taxa de serviço opcional -->
 			<div class="adicional">
 				<label class="opcao-adicional">
 					<input type="checkbox" id="usarTaxa">
@@ -43,7 +43,7 @@
 				</div>
 			</div>
 
-			<!-- Gorjeta extra opcional -->
+			<!-- 3. Gorjeta extra opcional -->
 			<div class="adicional">
 				<label class="opcao-adicional">
 					<input type="checkbox" id="usarGorjeta">
@@ -97,6 +97,7 @@
             </div>
         </section>
 
+        <!-- 4. Registro de pagamentos individuais -->
         <section class="painel">
             <h2>Quem já pagou?</h2>
             <p>Registre os pagamentos de cada participante.</p>
@@ -108,7 +109,7 @@
             </button>
         </section>
 
-        <!-- Resumo dinamico dos pagamentos -->
+        <!-- 5. Resumo dinâmico dos pagamentos -->
 		<section class="painel saldo" id="painelSaldo" aria-live="polite">
 
 			<span>Total recebido</span>
@@ -126,11 +127,45 @@
 
 		</section>
 
+
+        <!-- 6. Resumo para WhatsApp, Pix e localização opcional -->
+        <section class="painel envio-resumo" aria-labelledby="tituloEnvio">
+            <h2 id="tituloEnvio">Enviar resumo da conta</h2>
+            <p>Prepare a mensagem para o WhatsApp. O envio será confirmado por você.</p>
+
+            <label for="whatsDestino">WhatsApp de destino (DDD + número)</label>
+            <input id="whatsDestino" type="tel" inputmode="numeric"
+                   maxlength="13" autocomplete="off" placeholder="Ex.: 11999998888">
+
+            <label class="opcao-adicional opcao-envio" for="incluirPix">
+                <input type="checkbox" id="incluirPix"> Incluir chave Pix
+            </label>
+            <div id="campoPix" hidden>
+                <label for="chavePix">Chave Pix de quem receberá o dinheiro</label>
+                <input id="chavePix" type="text" autocomplete="off"
+                       maxlength="140" placeholder="CPF, telefone, e-mail ou chave aleatória">
+                <small>O aplicativo não realiza transferências Pix.</small>
+            </div>
+
+            <label class="opcao-adicional opcao-envio" for="incluirLocalizacao">
+                <input type="checkbox" id="incluirLocalizacao"> Incluir localização atual
+            </label>
+            <button type="button" id="obterLocalizacao" class="botao-secundario" hidden>
+                Obter minha localização
+            </button>
+            <small id="statusLocalizacao" aria-live="polite"></small>
+
+            <button type="button" id="enviarResumo" class="botao-envio">
+                Enviar resumo pelo WhatsApp
+            </button>
+            <small id="statusEnvio" aria-live="polite"></small>
+        </section>
+
         <button type="button" id="limparTudo" class="limpar">
             Nova conta
         </button>
 		
-		<!-- Compartilhamento do aplicativo -->
+		<!-- 7. Divulgação do aplicativo, independente do resumo -->
 		<div class="compartilhar-app">
 			<button type="button" id="compartilharApp">
 				Compartilhar aplicativo
@@ -153,7 +188,7 @@
 		</div>
     </main>
 	
-	<!-- Aviso de nova versao do PWA -->
+	<!-- 8. Aviso de atualização do PWA -->
 	<div id="avisoAtualizacao" class="aviso-atualizacao" hidden>
 		<strong>Nova versão disponível!</strong>
 
