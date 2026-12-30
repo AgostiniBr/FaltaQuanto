@@ -375,3 +375,31 @@ button:active { transform: translateY(0); }
     color: #815d49;
     font-size: 13px;
 }
+
+/* Instalacao do aplicativo */
+
+.instalacao-app {
+    margin-top: 14px;
+    text-align: center;
+}
+
+.instalacao-app[hidden] {
+    display: none;
+}
+
+#instalarApp {
+    width: 100%;
+    background: #77351b;
+    color: #ffffff;
+}
+
+#instalarApp:hover {
+    background: #572612;
+}
+
+#statusInstalacao {
+    display: block;
+    margin-top: 12px;
+    color: #815d49;
+    font-size: 13px;
+}

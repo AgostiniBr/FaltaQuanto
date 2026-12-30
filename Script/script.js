@@ -429,3 +429,68 @@ compartilharApp.addEventListener("click", async () => {
         window.prompt("Copie o link do aplicativo:", linkApp);
     }
 });
+
+// ========================================
+// Instalacao do PWA - Android e iOS
+// ========================================
+
+const instalarApp = document.getElementById("instalarApp");
+const areaInstalacao = document.getElementById("areaInstalacao");
+const statusInstalacao = document.getElementById("statusInstalacao");
+
+let eventoInstalacao = null;
+
+function aplicativoInstalado() {
+    return window.matchMedia("(display-mode: standalone)").matches ||
+           window.navigator.standalone === true;
+}
+
+if (aplicativoInstalado()) {
+    areaInstalacao.hidden = true;
+}
+
+// O Chrome disponibiliza a instalacao nativa
+window.addEventListener("beforeinstallprompt", (evento) => {
+    evento.preventDefault();
+    eventoInstalacao = evento;
+
+    if (!aplicativoInstalado()) {
+        areaInstalacao.hidden = false;
+    }
+});
+
+// Clique no botao Instalar aplicativo
+instalarApp.addEventListener("click", async () => {
+    if (eventoInstalacao) {
+        const evento = eventoInstalacao;
+        eventoInstalacao = null;
+
+        try {
+            await evento.prompt();
+            const escolha = await evento.userChoice;
+
+            statusInstalacao.textContent =
+                escolha.outcome === "accepted"
+                    ? "Instalacao solicitada!"
+                    : "Voce pode instalar quando desejar.";
+        } catch (erro) {
+            statusInstalacao.textContent =
+                "Use o menu do navegador para instalar.";
+        }
+
+    } else {
+        const ehIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+        statusInstalacao.textContent = ehIOS
+            ? "No Safari, toque em Compartilhar, escolha " +
+              "'Adicionar à Tela de Início' e confirme em Adicionar."
+            : "No Chrome, abra o menu de tres pontos e escolha " +
+              "'Instalar app' ou 'Adicionar a tela inicial'.";
+    }
+});
+
+// Esconde o botao apos a instalacao
+window.addEventListener("appinstalled", () => {
+    eventoInstalacao = null;
+    areaInstalacao.hidden = true;
+});
