@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FaltaQuanto | Divida e feche a conta</title>
+	<!-- Configuracoes do PWA -->
+	<link rel="manifest" href="manifest.json">
+	<meta name="theme-color" content="#e85b16">
+
+	<!-- Icones do aplicativo -->
+	<link rel="icon" type="image/png" href="Images/icon-192.png">
+	<link rel="apple-touch-icon" href="Images/icon-192.png">
     <link rel="stylesheet" href="Css/style.css">
     <script src="Script/script.js" defer></script>
 </head>
@@ -122,6 +129,34 @@
         <button type="button" id="limparTudo" class="limpar">
             Nova conta
         </button>
+		
+		<!-- Compartilhamento do aplicativo -->
+		<div class="compartilhar-app">
+			<button type="button" id="compartilharApp">
+				Compartilhar aplicativo
+			</button>
+
+			<small id="statusCompartilhamento" aria-live="polite">
+				Gostou? Compartilhe com seus amigos!
+			</small>
+		</div>
     </main>
+	
+	<!-- Aviso de nova versao do PWA -->
+	<div id="avisoAtualizacao" class="aviso-atualizacao" hidden>
+		<strong>Nova versão disponível!</strong>
+
+		<p>Uma atualização do FaltaQuanto está pronta.</p>
+
+		<div class="acoes-atualizacao">
+			<button type="button" id="atualizarAgora">
+				Atualizar agora
+			</button>
+
+			<button type="button" id="atualizarDepois">
+				Agora não
+			</button>
+		</div>
+	</div>
 </body>
 </html>

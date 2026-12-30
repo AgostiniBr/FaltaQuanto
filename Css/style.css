@@ -304,3 +304,74 @@ button:active { transform: translateY(0); }
     button { transition: none; }
     button:hover { transform: none; }
 }
+
+/* Aviso de atualização do PWA */
+
+.aviso-atualizacao {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 420px;
+    padding: 20px;
+    background: #fffefb;
+    border: 2px solid var(--laranja);
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(85, 44, 23, 0.25);
+    text-align: center;
+    z-index: 1000;
+}
+
+.aviso-atualizacao[hidden] {
+    display: none;
+}
+
+.aviso-atualizacao strong {
+    color: #a9360b;
+    font-size: 18px;
+}
+
+.aviso-atualizacao p {
+    color: var(--texto);
+    font-size: 14px;
+}
+
+.acoes-atualizacao {
+    display: flex;
+    gap: 10px;
+}
+
+.acoes-atualizacao button {
+    flex: 1;
+}
+
+#atualizarDepois {
+    background: #77351b;
+}
+
+@media (max-width: 360px) {
+    .acoes-atualizacao {
+        flex-direction: column;
+    }
+}
+
+/* Compartilhamento do aplicativo */
+
+.compartilhar-app {
+    margin-top: 22px;
+    text-align: center;
+}
+
+#compartilharApp {
+    width: 100%;
+    background: #e85b16;
+    color: white;
+}
+
+#statusCompartilhamento {
+    display: block;
+    margin-top: 12px;
+    color: #815d49;
+    font-size: 13px;
+}
