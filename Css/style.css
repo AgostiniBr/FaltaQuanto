@@ -376,9 +376,16 @@ button:active { transform: translateY(0); }
     font-size: 13px;
 }
 
-/* Instalacao do aplicativo */
+/* ========================================
+		Layout de instalacao
+   ======================================== */
 
 .instalacao-app {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    width: 100%;
     margin-top: 14px;
     text-align: center;
 }
@@ -387,19 +394,23 @@ button:active { transform: translateY(0); }
     display: none;
 }
 
-#instalarApp {
+.instalacao-app #instalarApp {
+    display: block;
     width: 100%;
+    padding: 14px 18px;
     background: #77351b;
     color: #ffffff;
+    border-radius: 11px;
 }
 
-#instalarApp:hover {
+.instalacao-app #instalarApp:hover {
     background: #572612;
 }
 
-#statusInstalacao {
+.instalacao-app #statusInstalacao {
     display: block;
-    margin-top: 12px;
+    margin: 0;
     color: #815d49;
     font-size: 13px;
+    line-height: 1.5;
 }
