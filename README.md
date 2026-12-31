@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🍕 FaltaQuanto
+<img src="Images/logotipo.png" alt="Logotipo FaltaQuanto" width="220">
+
+# 🍕 Falta Quanto?
 
 ### A conta chegou. Vamos fechar juntos! ☀️
 
